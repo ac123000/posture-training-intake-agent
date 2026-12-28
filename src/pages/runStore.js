@@ -26,9 +26,10 @@ export function loadRun() {
   return loadSaved() || loadLocal();
 }
 
-// One full rerun per browser per day: 35 cases is a few hundred model calls.
+// A few full reruns per browser per day: 35 cases is a few hundred model calls.
+// Only finished runs count, so a run cut short or blocked by errors doesn't use one up.
 const LIMIT_KEY = "dev_eval_reruns";
-export const RERUNS_PER_DAY = 1;
+export const RERUNS_PER_DAY = 5;
 const today = () => new Date().toLocaleDateString("en-CA");
 export function rerunsLeft() {
   try {

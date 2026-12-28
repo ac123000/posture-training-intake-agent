@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Download, X } from "lucide-react";
 import { CASES, GROUPS, ICON_ORDER, iconSummary, plainFailures, runCase } from "@/lib/coach/evals";
 import { OPTION_TEXT } from "@/lib/coach";
 import DevLayout, { panel, useAgentOnline } from "./DevLayout";
-import { groupScores, loadLocal, loadSaved, newRunId, rerunsLeft, saveRun, markRerun } from "./runStore";
+import { groupScores, loadLocal, loadSaved, newRunId, rerunsLeft, saveRun, markRerun, RERUNS_PER_DAY } from "./runStore";
 import { cn } from "@/lib/utils";
 
 const GROUP_LABEL = Object.fromEntries(GROUPS.map((g) => [g.key, g.label]));
@@ -147,7 +147,10 @@ export default function Evals() {
   const [local, setLocal] = useState(loadLocal);
   const [view, setView] = useState(() => (loadSaved() ? "saved" : "local"));
   const [left, setLeft] = useState(rerunsLeft);
-  const offline = useAgentOnline() === false;
+  const online = useAgentOnline();
+  const offline = online !== true;
+  const [runNote, setRunNote] = useState("");
+  const showJson = new URLSearchParams(window.location.search).has("json");
   const [running, setRunning] = useState(null);
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
@@ -159,8 +162,7 @@ export default function Evals() {
 
   const runAll = async () => {
     if (running || left < 1 || offline) return;
-    markRerun();
-    setLeft(rerunsLeft());
+    setRunNote("");
     const meta = { id: newRunId(), at: new Date().toISOString(), cases: CASES.length, results: {} };
     setLocal({ ...meta, source: "local" });
     setView("local");
@@ -177,7 +179,26 @@ export default function Evals() {
     }
     saveRun(meta);
     setRunning(null);
+    // Count the run only if the agent actually answered. A run full of network errors doesn't use one up.
+    const errors = Object.values(meta.results).filter((r) => r.error).length;
+    if (errors > CASES.length / 2) {
+      setRunNote(`The agent didn’t answer for ${errors} of ${CASES.length} cases, so this run wasn’t counted. Try again in a minute.`);
+    } else {
+      markRerun();
+      setLeft(rerunsLeft());
+    }
   };
+
+  // Leaving the page stops a run, so warn first.
+  useEffect(() => {
+    if (!running) return;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [running]);
 
   const download = () => {
     const { source, ...data } = local;
@@ -241,14 +262,23 @@ export default function Evals() {
               type="button"
               onClick={runAll}
               disabled={!!running || left < 1 || offline}
-              title={left < 1 ? "One rerun per day per browser" : `Runs all ${CASES.length} cases live. Takes a few minutes.`}
+              title={left < 1 ? `${RERUNS_PER_DAY} reruns a day per browser` : `Runs all ${CASES.length} cases live. Takes a few minutes.`}
               className="rounded-md bg-[#19e3ec] px-3.5 py-2 font-devmono text-[11.5px] text-black disabled:bg-[#232327] disabled:text-[#8f8f97]"
             >
-              {running ? `Running ${running}/${CASES.length}…` : offline ? "Agent offline" : left < 1 ? "Rerun used today" : `Rerun all ${CASES.length}`}
+              {running ? `Running ${running}/${CASES.length}…` : online === null ? "Checking agent…" : offline ? "Agent offline" : left < 1 ? "Reruns used up today" : `Rerun all ${CASES.length}`}
             </button>
           </div>
         </div>
-        {!running && left > 0 && !offline && <p className="mt-2 font-devmono text-[11.5px] text-[#8f8f97]">Runs every case against the live agent, takes a few minutes. One rerun per day.</p>}
+        {runNote && <p className="mt-2 font-devmono text-[12px] text-[#ff7a7a]">{runNote}</p>}
+        {running && <p className="mt-2 font-devmono text-[11.5px] text-[#8f8f97]">Keep this page open until it finishes. Leaving stops the run.</p>}
+        {!running && !runNote && left > 0 && !offline && (
+          <p className="mt-2 font-devmono text-[11.5px] text-[#8f8f97]">
+            Runs every case against the live agent and takes a few minutes. {left} of {RERUNS_PER_DAY} reruns left today.
+          </p>
+        )}
+        {showJson && local && (
+          <pre className="mt-4 max-h-[70vh] overflow-auto rounded-md border border-[#232327] bg-[#0a0a0b] p-3 font-devmono text-[11px] text-[#c9c9cf]">{JSON.stringify((({ source, ...d }) => d)(local))}</pre>
+        )}
 
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {scores.map((g) => {
