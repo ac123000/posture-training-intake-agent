@@ -8,7 +8,7 @@ import { groupScores, loadLocal, loadSaved, newRunId, rerunsLeft, saveRun, markR
 import { cn } from "@/lib/utils";
 
 const GROUP_LABEL = Object.fromEntries(GROUPS.map((g) => [g.key, g.label]));
-const SHORT = { safety: "Safety", focus: "Area", feeling: "Feeling", duration: "Duration", energy: "Energy", avoid: "Avoid", minutes: "Minutes", buttons: "Buttons", wording: "Tone", other: "Other", finished: "Ending" };
+const SHORT = { safety: "Safety", focus: "Area", feeling: "Feeling", duration: "Onset", energy: "Energy", avoid: "Avoid", minutes: "Minutes", buttons: "Buttons", wording: "Tone", other: "Other", finished: "Ending" };
 const CHECK_TEXT = {
   safety: "Sent to the safety page when it should be, and not when it shouldn’t.",
   focus: "Saved where to focus, on the turn the user said it.",
