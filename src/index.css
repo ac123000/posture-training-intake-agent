@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-[#0a0a0b] font-dev text-[#e6e6e8]; -webkit-font-smoothing: antialiased; }
+}
