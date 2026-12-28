@@ -123,7 +123,7 @@ const TAG_STYLE = {
 };
 export function Tag({ type, children, className }) {
   return (
-    <span className={cn("inline-block rounded border px-1.5 py-[1px] font-devmono text-[11px] uppercase tracking-[0.08em]", TAG_STYLE[type] || TAG_STYLE.INPUT, className)}>
+    <span className={cn("inline-block whitespace-nowrap rounded border px-1.5 py-[1px] font-devmono text-[11px] uppercase tracking-[0.08em]", TAG_STYLE[type] || TAG_STYLE.INPUT, className)}>
       {children || type}
     </span>
   );

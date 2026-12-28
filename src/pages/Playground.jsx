@@ -66,7 +66,7 @@ function TraceTurn({ turn, open, onToggle }) {
         <div className="border-t border-[#232327]">
           {turn.steps.map((s, i) => (
             <div key={i} className="flex items-center gap-2.5 border-b border-[#1c1c1f] px-3 py-2 last:border-b-0">
-              <Tag type={s.type} className="w-[46px] text-center" />
+              <Tag type={s.type} className="w-[68px] shrink-0 text-center" />
               <span className="font-devmono text-[12.5px] text-white">{s.name}</span>
               <span className="min-w-0 flex-1 truncate font-devmono text-[11.5px] text-[#8f8f97]">→ {s.result}</span>
               <span className="font-devmono text-[11px] text-[#8a8a92]">{s.ms ? `${s.ms}ms` : ""}</span>
