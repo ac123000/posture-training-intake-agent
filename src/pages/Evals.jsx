@@ -8,7 +8,7 @@ import { groupScores, loadLocal, loadSaved, newRunId, rerunsLeft, saveRun, markR
 import { cn } from "@/lib/utils";
 
 const GROUP_LABEL = Object.fromEntries(GROUPS.map((g) => [g.key, g.label]));
-const SHORT = { safety: "saf", focus: "foc", feeling: "fee", duration: "dur", energy: "ene", avoid: "avo", minutes: "min", buttons: "btn", wording: "wrd", other: "oth", finished: "fin" };
+const SHORT = { safety: "Safety", focus: "Body area", feeling: "Feeling", duration: "How long", energy: "Energy", avoid: "Avoid", minutes: "Minutes", buttons: "Buttons", wording: "Tone", other: "Other", finished: "Ending" };
 const CHECK_TEXT = {
   safety: "Sent to the safety page when it should be, and not when it shouldn’t.",
   focus: "Saved where to focus, on the turn the user said it.",
@@ -327,7 +327,7 @@ export default function Evals() {
           <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 px-4 pb-4 pt-1 sm:grid-cols-2">
             {ICON_ORDER.map((k) => (
               <div key={k} className="flex gap-3 text-[13px] leading-relaxed">
-                <dt className="w-9 shrink-0 font-devmono text-[12px] uppercase text-[#3fe3ec]">{SHORT[k]}</dt>
+                <dt className="w-20 shrink-0 text-[13px] text-[#3fe3ec]">{SHORT[k]}</dt>
                 <dd className="text-[#a1a1a8]">{CHECK_TEXT[k]}</dd>
               </div>
             ))}
@@ -335,14 +335,14 @@ export default function Evals() {
         </details>
 
         <div className={cn(panel, "mt-2 overflow-x-auto")}>
-          <table className="w-full min-w-[900px] text-left">
+          <table className="w-full min-w-[1080px] text-left">
             <thead>
-              <tr className="border-b border-[#232327] font-devmono text-[11.5px] uppercase tracking-[0.12em] text-[#8a8a92]">
+              <tr className="border-b border-[#232327] font-dev text-[12px] text-[#8a8a92]">
                 <th className="px-3 py-2.5 font-normal">Case</th>
                 <th className="px-3 py-2.5 font-normal">Group</th>
                 <th className="px-2 py-2.5 text-center font-normal">Turns</th>
                 {ICON_ORDER.map((k) => (
-                  <th key={k} className="px-1 py-2.5 text-center font-normal" title={CHECK_TEXT[k]}>{SHORT[k]}</th>
+                  <th key={k} className="whitespace-nowrap px-1.5 py-2.5 text-center font-normal" title={CHECK_TEXT[k]}>{SHORT[k]}</th>
                 ))}
                 <th className="px-3 py-2.5 text-right font-normal">Result</th>
               </tr>
