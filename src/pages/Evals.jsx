@@ -16,7 +16,7 @@ const CHECK_TEXT = {
   duration: "Saved how long it’s been like this, or skipped it when the user feels fine.",
   energy: "Saved the user’s energy, on the turn they said it.",
   avoid: "Saved what to avoid, or that there’s nothing to avoid.",
-  minutes: "Saved the minutes, and refused anything outside 15–60.",
+  minutes: "Saved the minutes, and refused anything outside 15–45.",
   buttons: "Showed the right tap buttons, with the right ones pre-selected.",
   wording: "Sounds like a text: no numbered lists, no listed feeling words, short side answers.",
   other: "Other checks for this case, such as not naming exercises or not re-asking.",
