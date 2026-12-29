@@ -125,11 +125,21 @@ export async function buildPlan({ tags, patterns, attempt = 0 }) {
     (attempt ? ((m.id.length * (attempt + 3)) % 5) / 10 : 0);
 
   const items = [];
+  // Whole body: spread the picks across the body. Each body area already used in this plan makes
+  // the next move for that area score lower, so it doesn't fill up with neck and shoulder moves.
+  const wholeBody = tags.areas.includes("full_body") || !tags.areas.length;
+  const areaUse = {};
+  const spread = (m) => (wholeBody ? -1.5 * m.areas.filter((a) => a !== "full_body").reduce((n, a) => n + (areaUse[a] || 0), 0) : 0);
   for (const phase of PHASES) {
-    const picks = usable
-      .filter((m) => m.phase === phase.id)
-      .sort((a, b) => score(b) - score(a))
-      .slice(0, quota[phase.id]);
+    const pool = usable.filter((m) => m.phase === phase.id);
+    const picks = [];
+    while (picks.length < quota[phase.id]) {
+      const left = pool.filter((m) => !picks.includes(m));
+      if (!left.length) break;
+      const best = left.reduce((a, b) => (score(b) + spread(b) > score(a) + spread(a) ? b : a));
+      picks.push(best);
+      for (const a of best.areas) areaUse[a] = (areaUse[a] || 0) + 1;
+    }
     for (const move of picks) items.push(toItem(move, tags, patterns, items.length));
   }
 
