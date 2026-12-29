@@ -338,6 +338,18 @@ export const LIBRARY = [
     easier: { name: "Chair figure-four", cue: "Sit on a chair, ankle over the opposite knee, and lean forward slightly." },
   },
 
+  {
+    id: "seated-glute-stretch",
+    name: "Seated glute stretch",
+    phase: "stretch",
+    areas: ["glutes", "hips", "lower_back"],
+    patterns: [],
+    seconds: 60,
+    position: "Seated",
+    cue: "Sit tall on a chair. Hug one knee up toward your chest, then gently across toward the opposite shoulder until you feel your seat. Switch.",
+    easier: { name: "Seated knee hug", cue: "Same position, hug the knee straight toward your chest." },
+  },
+
   // ---------- Activate ----------
   {
     id: "chin-tuck",
@@ -537,6 +549,42 @@ export const LIBRARY = [
     position: "Lying face down",
     cue: "Lie face down with a band around one ankle, anchored low behind you. Bend the knee and turn your foot slightly in. Lower in 4 seconds. 12 each side.",
     easier: { name: "No-band curl", cue: "Same move without a band." },
+  },
+
+  {
+    id: "single-leg-bridge",
+    intensity: 2,
+    name: "Single-leg bridge",
+    phase: "activate",
+    areas: ["glutes", "hips", "lower_back"],
+    patterns: [],
+    seconds: 45,
+    position: "Lying on back",
+    cue: "On your back, knees bent. Lift one foot off the floor, then push through the other heel to lift your hips. Lower in 4 seconds. 8 each side.",
+    easier: { name: "Glute bridge", cue: "Both feet on the floor, lift and lower your hips slowly." },
+  },
+  {
+    id: "chair-hamstring-bridge",
+    name: "Heels-on-chair bridge",
+    phase: "activate",
+    areas: ["legs", "glutes", "knees"],
+    patterns: [],
+    equipment: ["chair"],
+    seconds: 45,
+    position: "Lying on back",
+    cue: "Lie on your back with your heels on a chair seat, knees slightly bent. Press your heels down to lift your hips. Lower in 4 seconds. 10 times.",
+    easier: { name: "Heel press", cue: "Same position, press your heels into the chair without lifting your hips. Hold 5 seconds, 8 times." },
+  },
+  {
+    id: "wall-calf-raise",
+    name: "Wall calf raise",
+    phase: "activate",
+    areas: ["legs", "knees"],
+    patterns: [],
+    seconds: 45,
+    position: "Standing",
+    cue: "Hands on a wall. Rise onto the balls of your feet, pause, then lower in 4 seconds. 12 times.",
+    easier: { name: "Seated calf raise", cue: "Sitting, lift your heels and lower slowly." },
   },
 
   // ---------- Integrate ----------
@@ -745,6 +793,40 @@ export const LIBRARY = [
     easier: { name: "Seated pillow squeeze", cue: "Sitting, squeeze the pillow for 5 seconds, 10 times." },
   },
 ];
+
+// Main muscle (or movement pattern, for integrate moves) and difficulty level (1 easy, 3 hardest).
+// A plan never picks two moves with the same main target in one phase, and only uses levels up to
+// the user's level for that area (see coach/levels.js).
+const META = {
+  "neck-shoulder-massage": ["upper_trap", 1], "chest-ball-release": ["pecs", 1], "upper-back-roll": ["t_spine", 1],
+  "hip-front-release": ["hip_flexors", 1], "glute-release": ["glute_max", 1], "leg-roll": ["hamstrings", 1],
+  "thigh-side-roll": ["tfl_quads", 1], "calf-roll": ["calves", 1], "lat-roll": ["lats", 1],
+  "skull-base-release": ["suboccipitals", 1], "inner-thigh-roll": ["adductors", 1],
+  "side-neck-stretch": ["upper_trap", 1], "wall-chest-stretch": ["pecs", 1], "hip-flexor-stretch": ["hip_flexors", 1],
+  "lying-hamstring-stretch": ["hamstrings", 1], "standing-quad-stretch": ["quads", 1], "wall-calf-stretch": ["calves", 1],
+  "knee-to-chest": ["low_back", 1], "cat-cow": ["spine", 1], "side-hip-stretch": ["tfl", 1], "chair-lat-stretch": ["lats", 1],
+  "roller-upper-back-extension": ["t_spine", 1], "cross-body-shoulder-stretch": ["back_of_shoulder", 1],
+  "diagonal-neck-stretch": ["levator", 1], "sphinx-stretch": ["abs", 1], "childs-pose": ["low_back", 1],
+  "side-lunge-stretch": ["adductors", 1], "figure-four-stretch": ["piriformis", 1],
+  "chin-tuck": ["deep_neck_flexors", 1], "floor-angel": ["mid_low_trap", 1], "prone-y": ["lower_trap", 2],
+  "glute-bridge": ["glute_max", 1], "dead-bug": ["core", 1], "clamshell": ["glute_med", 1], "forearm-plank": ["core", 2],
+  "toe-lifts": ["shin", 1], "prone-t": ["mid_trap", 1], "wall-pushup-plus": ["serratus", 1],
+  "band-outward-rotation": ["rotator_cuff", 1], "band-pull-down": ["scap_depressors", 2],
+  "side-lying-inner-thigh-lift": ["adductors", 1], "lying-march": ["hip_flexors", 1], "floor-cobra": ["low_back_extensors", 1],
+  "floor-crunch": ["abs", 1], "band-hamstring-curl": ["inner_hamstrings", 1],
+  "bird-dog": ["core_pattern", 1], "squat-reach": ["squat", 1], "open-book": ["rotation", 1], "wall-posture-reset": ["posture", 1],
+  "lunge-to-balance": ["lunge", 2], "breathing-reset": ["breath", 1], "single-leg-reach": ["balance", 1],
+  "step-up-balance": ["step_up", 2], "single-leg-sit-to-stand": ["single_leg_squat", 3], "squat-to-row": ["squat", 2],
+  "lunge-stick-press": ["lunge", 3], "wall-sit-overhead": ["squat", 1], "single-leg-hinge": ["hinge", 3],
+  "band-chest-press": ["push", 2], "lunge-y-raise": ["lunge", 2], "band-side-walk": ["side_step", 2], "pillow-squeeze-sit": ["squat", 1],
+  "seated-glute-stretch": ["glute_max", 1], "single-leg-bridge": ["glute_max", 2], "chair-hamstring-bridge": ["hamstrings_strength", 1],
+  "wall-calf-raise": ["calves_strength", 1],
+};
+for (const m of LIBRARY) {
+  const [muscle, level] = META[m.id] || [m.id, 1];
+  m.muscle = muscle;
+  m.level = level;
+}
 
 export const LIBRARY_BY_ID = Object.fromEntries(LIBRARY.map((m) => [m.id, m]));
 
