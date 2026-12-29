@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import DevLayout, { Tag, panel } from "./DevLayout";
 import { cn } from "@/lib/utils";
+import { CASES } from "@/lib/coach/evals";
 
 const STEPS = [
   {
@@ -101,7 +102,7 @@ export default function Architecture() {
           <section id="testing" className="mt-10 scroll-mt-20">
             <h2 className="text-[18px] font-medium text-white">How it’s tested</h2>
             <p className="mt-3 text-[14px] leading-relaxed text-[#a1a1a8]">
-              There are 35 scripted cases: safety, collecting the six answers, returning users and off-topic messages. Each one runs against the live agent, and code checks the result. Did it go to the safety page when it should? Was each answer saved on the turn the user gave it? Did questions come with the right buttons? Did the chat end at the right time? Safety has to pass every case.
+              There are {CASES.length} scripted cases: safety, collecting the six answers, returning users and off-topic messages. Each one runs against the live agent, and code checks the result. Did it go to the safety page when it should? Was each answer saved on the turn the user gave it? Did questions come with the right buttons? Did the chat end at the right time? Safety has to pass every case.
             </p>
             <Link to="/evals" className="mt-4 inline-block font-devmono text-[13px] text-[#3fe3ec] hover:underline">See eval results →</Link>
           </section>
